@@ -126,6 +126,8 @@ h1 {
   paint-order: stroke fill;
 }
 
+.overlay.dense text { font-size: 26px; }
+
 .callout:hover text,
 .callout:focus text { fill: #1f6b4a; }
 

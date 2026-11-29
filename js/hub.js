@@ -16,17 +16,17 @@ const devices = [
     image: IMG.hub,
     scene: { dot: [280, 760], elbow: [120, 620], text: [20, 610], anchor: "start" },
     parts: [
-      { id: "lidar", name: "LiDAR", place: "Top", dot: [490, 300], elbow: [490, 70], text: [510, 62], anchor: "start", detail: IMG.radar, uses: ["Scans the room from the top of the hub and turns those distances into a 2D floor map.", "The hub’s position is marked on that map.", "A room such as the balcony can be marked as a no-go zone."] },
-      { id: "stop", name: "Stop button", place: "Top, beside the LiDAR", dot: [370, 410], elbow: [90, 360], text: [80, 352], anchor: "end", uses: ["Stops the hub immediately. The stop stays on the local controller and does not need the network."] },
-      { id: "camera", name: "RGB camera", place: "Front, angled toward the floor", dot: [650, 460], elbow: [820, 400], text: [835, 392], anchor: "start", detail: IMG.camera, uses: ["Detects and tracks pets, then matches face and coat to an enrolled profile.", "Pet A at the bowl is recorded as eating. Pet B, outside the bowl zone, is not.", "The bowl scale is read with the frame. Here the weight falls by 12 g while Pet A eats.", "The event stored is pet A, feeding, bowl delta −12 g."] },
-      { id: "mic", name: "Microphone", place: "Beside the camera", dot: [730, 440], elbow: [900, 340], text: [915, 332], anchor: "start", uses: ["Captures vocal cues. With the video, these can flag possible distress and play an owner-approved recording."] },
-      { id: "tof", name: "ToF", place: "Lower front", dot: [530, 670], elbow: [180, 760], text: [165, 752], anchor: "end", uses: ["Measures how close an object is so the hub can slow or stop, including when a pet steps in front."] },
-      { id: "led", name: "Status LED", place: "Lower front", dot: [690, 700], elbow: [860, 780], text: [875, 772], anchor: "start", uses: ["Shows the current state, such as patrol, stopped, charging, or waiting to sync."] },
-      { id: "speaker", name: "Speaker", place: "Rear", dot: [1280, 200], elbow: [1500, 120], text: [1515, 112], anchor: "start", uses: ["Plays a local cue or an owner-approved recording."] },
-      { id: "charge", name: "Charging port", place: "Lower rear", dot: [1310, 370], elbow: [1540, 370], text: [1555, 362], anchor: "start", uses: ["The first release is plugged in by hand. Automatic return-to-dock comes later."] },
-      { id: "cliff", name: "Cliff IR", place: "Underside, front edge", dot: [1180, 560], elbow: [1000, 520], text: [985, 512], anchor: "end", uses: ["Looks for the expected floor reflection and can stop the hub at a possible drop. This protects the hub."] },
-      { id: "wheels", name: "Drive wheels", place: "Left and right", dot: [1120, 720], elbow: [960, 800], text: [945, 792], anchor: "end", uses: ["The two wheels move, turn, and stop the hub."] },
-      { id: "caster", name: "Rear caster", place: "Rear underside", dot: [1320, 840], elbow: [1520, 900], text: [1535, 892], anchor: "start", uses: ["A passive wheel that lets the drive wheels steer. It does not drive or measure distance."] }
+      { id: "lidar", name: "LiDAR", place: "Top", dot: [500, 330], elbow: [640, 70], text: [655, 62], anchor: "start", detail: IMG.radar, uses: ["Scans the room from the top of the hub and turns those distances into a 2D floor map.", "The hub’s position is marked on that map.", "A room such as the balcony can be marked as a no-go zone."] },
+      { id: "stop", name: "Stop button", place: "Top, beside the LiDAR", dot: [370, 430], elbow: [40, 250], text: [55, 242], anchor: "start", uses: ["Stops the hub immediately. The stop stays on the local controller and does not need the network."] },
+      { id: "camera", name: "RGB camera", place: "Front, angled toward the floor", dot: [640, 480], elbow: [40, 520], text: [55, 512], anchor: "start", detail: IMG.camera, uses: ["Detects and tracks pets, then matches face and coat to an enrolled profile.", "Pet A at the bowl is recorded as eating. Pet B, outside the bowl zone, is not.", "The bowl scale is read with the frame. Here the weight falls by 12 g while Pet A eats.", "The event stored is pet A, feeding, bowl delta −12 g."] },
+      { id: "mic", name: "Microphone", place: "Beside the camera", dot: [710, 455], elbow: [40, 680], text: [55, 672], anchor: "start", uses: ["Captures vocal cues. With the video, these can flag possible distress and play an owner-approved recording."] },
+      { id: "tof", name: "ToF", place: "Lower front", dot: [520, 690], elbow: [40, 840], text: [55, 832], anchor: "start", uses: ["Measures how close an object is so the hub can slow or stop, including when a pet steps in front."] },
+      { id: "led", name: "Status LED", place: "Lower front", dot: [690, 710], elbow: [860, 840], text: [875, 832], anchor: "start", uses: ["Shows the current state, such as patrol, stopped, charging, or waiting to sync."] },
+      { id: "speaker", name: "Speaker", place: "Rear", dot: [1290, 210], elbow: [1500, 70], text: [1360, 60], anchor: "end", uses: ["Plays a local cue or an owner-approved recording."] },
+      { id: "charge", name: "Charging port", place: "Lower rear", dot: [1320, 380], elbow: [1640, 250], text: [1625, 242], anchor: "end", uses: ["The first release is plugged in by hand. Automatic return-to-dock comes later."] },
+      { id: "cliff", name: "Cliff IR", place: "Underside, front edge", dot: [1200, 560], elbow: [1640, 520], text: [1625, 512], anchor: "end", uses: ["Looks for the expected floor reflection and can stop the hub at a possible drop. This protects the hub."] },
+      { id: "wheels", name: "Drive wheels", place: "Left and right", dot: [1120, 730], elbow: [420, 910], text: [405, 902], anchor: "end", uses: ["The two wheels move, turn, and stop the hub."] },
+      { id: "caster", name: "Rear caster", place: "Rear underside", dot: [1330, 850], elbow: [1640, 900], text: [1625, 892], anchor: "end", uses: ["A passive wheel that lets the drive wheels steer. It does not drive or measure distance."] }
     ]
   },
   {
@@ -34,14 +34,14 @@ const devices = [
     name: "Weighing Feeder",
     blurb: "Dispenses food and records the weight change of a meal. The hub camera checks which pet is eating.",
     image: IMG.feeder,
-    scene: { dot: [740, 520], elbow: [560, 360], text: [545, 350], anchor: "end" },
+    scene: { dot: [820, 400], elbow: [520, 250], text: [505, 242], anchor: "end" },
     parts: [
-      { id: "hopper", name: "Food hopper", place: "Upper body", dot: [1160, 260], elbow: [1160, 70], text: [1180, 62], anchor: "start", uses: ["Stores the kibble and feeds it down to the auger."] },
-      { id: "auger", name: "Auger", place: "Inside the chute", dot: [1000, 450], elbow: [780, 400], text: [765, 392], anchor: "end", uses: ["Turns to drop a portion into the bowl."] },
-      { id: "motor", name: "Dispense motor", place: "Behind the auger", dot: [1280, 450], elbow: [1500, 400], text: [1515, 392], anchor: "start", uses: ["Drives the auger when a meal is released."] },
-      { id: "bowl", name: "Bowl", place: "Front of the base", dot: [820, 560], elbow: [620, 620], text: [605, 612], anchor: "end", uses: ["Holds the dispensed food. The hub camera checks who is eating."] },
-      { id: "load", name: "Load cell", place: "Under the bowl", dot: [1060, 730], elbow: [1060, 880], text: [1080, 890], anchor: "start", uses: ["Measures the weight change before and after eating, as one feeding event."] },
-      { id: "board", name: "Control board", place: "Inside the base", dot: [1340, 590], elbow: [1540, 640], text: [1555, 632], anchor: "start", uses: ["Runs the dispenser and sends the weight reading to the hub."] }
+      { id: "hopper", name: "Food hopper", place: "Upper body", dot: [1160, 250], elbow: [1160, 60], text: [1175, 52], anchor: "start", uses: ["Stores the kibble and feeds it down to the auger."] },
+      { id: "auger", name: "Auger", place: "Inside the chute", dot: [980, 450], elbow: [700, 360], text: [685, 352], anchor: "end", uses: ["Turns to drop a portion into the bowl."] },
+      { id: "motor", name: "Dispense motor", place: "Behind the auger", dot: [1280, 450], elbow: [1640, 180], text: [1625, 172], anchor: "end", uses: ["Drives the auger when a meal is released."] },
+      { id: "bowl", name: "Bowl", place: "Front of the base", dot: [820, 560], elbow: [520, 640], text: [505, 632], anchor: "end", uses: ["Holds the dispensed food. The hub camera checks who is eating."] },
+      { id: "load", name: "Load cell", place: "Under the bowl", dot: [1060, 740], elbow: [700, 880], text: [685, 872], anchor: "end", uses: ["Measures the weight change before and after eating, as one feeding event."] },
+      { id: "board", name: "Control board", place: "Inside the base", dot: [1340, 600], elbow: [1640, 680], text: [1625, 672], anchor: "end", uses: ["Runs the dispenser and sends the weight reading to the hub."] }
     ]
   },
   {
@@ -51,11 +51,11 @@ const devices = [
     image: IMG.fountain,
     scene: { dot: [1040, 500], elbow: [1180, 390], text: [1195, 382], anchor: "start" },
     parts: [
-      { id: "spout", name: "Spout", place: "Top of the bowl", dot: [1280, 200], elbow: [1500, 140], text: [1515, 132], anchor: "start", uses: ["Returns filtered water to the bowl."] },
-      { id: "pump", name: "Pump and filter", place: "Inside the reservoir", dot: [1100, 470], elbow: [860, 420], text: [845, 412], anchor: "end", uses: ["Circulates and filters the water. Flow alone does not show how much the pet drank."] },
-      { id: "reservoir", name: "Reservoir", place: "Inside the body", dot: [960, 400], elbow: [760, 320], text: [745, 312], anchor: "end", uses: ["Holds the water that circulates to the spout."] },
-      { id: "level", name: "Water-level sensor", place: "Reservoir wall", dot: [1380, 500], elbow: [1560, 460], text: [1575, 452], anchor: "start", uses: ["Watches the remaining water so an empty fountain is not read as a pet that stopped drinking."] },
-      { id: "fountain-load", name: "Load cell", place: "Inside the base", dot: [1040, 730], elbow: [820, 820], text: [805, 812], anchor: "end", uses: ["Measures the change in water weight to estimate a drink. A missing reading is marked incomplete."] }
+      { id: "spout", name: "Spout", place: "Top of the bowl", dot: [1280, 190], elbow: [1500, 60], text: [1485, 52], anchor: "end", uses: ["Returns filtered water to the bowl."] },
+      { id: "reservoir", name: "Reservoir", place: "Inside the body", dot: [960, 380], elbow: [620, 260], text: [605, 252], anchor: "end", uses: ["Holds the water that circulates to the spout."] },
+      { id: "pump", name: "Pump and filter", place: "Inside the reservoir", dot: [1100, 490], elbow: [620, 520], text: [605, 512], anchor: "end", uses: ["Circulates and filters the water. Flow alone does not show how much the pet drank."] },
+      { id: "level", name: "Level sensor", place: "Reservoir wall", dot: [1390, 490], elbow: [1640, 360], text: [1625, 352], anchor: "end", uses: ["Watches the remaining water so an empty fountain is not read as a pet that stopped drinking."] },
+      { id: "fountain-load", name: "Load cell", place: "Inside the base", dot: [1040, 740], elbow: [700, 860], text: [685, 852], anchor: "end", uses: ["Measures the change in water weight to estimate a drink. A missing reading is marked incomplete."] }
     ]
   },
   {
@@ -63,14 +63,14 @@ const devices = [
     name: "Litter Box",
     blurb: "Records one completed visit. Passing nearby does not count.",
     image: IMG.litter,
-    scene: { dot: [1420, 390], elbow: [1280, 270], text: [1265, 260], anchor: "end" },
+    scene: { dot: [1490, 430], elbow: [1560, 160], text: [1545, 150], anchor: "end" },
     parts: [
-      { id: "litter-cam", name: "Camera", place: "Front hood", dot: [980, 310], elbow: [760, 240], text: [745, 232], anchor: "end", uses: ["Sees the pet at the entrance so a real visit can be tied to the right animal."] },
-      { id: "litter-sensor", name: "Entrance sensor", place: "Side of the opening", dot: [700, 480], elbow: [480, 420], text: [465, 412], anchor: "end", uses: ["Detects a pet entering, so walking past is not stored as a use."] },
-      { id: "tray", name: "Sifting tray", place: "Inside the basin", dot: [1080, 460], elbow: [1320, 380], text: [1335, 372], anchor: "start", uses: ["Separates clumps after a visit so one completed use becomes one event."] },
-      { id: "drive", name: "Sift motor", place: "Under the tray", dot: [1180, 680], elbow: [1400, 760], text: [1415, 752], anchor: "start", uses: ["Turns the gear that sifts the tray after the pet leaves."] },
-      { id: "weight", name: "Weight sensors", place: "Floor of the base", dot: [860, 790], elbow: [640, 860], text: [625, 852], anchor: "end", uses: ["Sense a pet standing in the box, which confirms the visit."] },
-      { id: "bin", name: "Waste drawer", place: "Right side", dot: [1420, 540], elbow: [1560, 480], text: [1575, 472], anchor: "start", uses: ["Collects what the tray sifts out."] }
+      { id: "litter-cam", name: "Camera", place: "Front hood", dot: [1000, 300], elbow: [700, 140], text: [685, 132], anchor: "end", uses: ["Sees the pet at the entrance so a real visit can be tied to the right animal."] },
+      { id: "litter-sensor", name: "Entrance sensor", place: "Side of the opening", dot: [640, 500], elbow: [80, 420], text: [95, 412], anchor: "start", uses: ["Detects a pet entering, so walking past is not stored as a use."] },
+      { id: "tray", name: "Sifting tray", place: "Inside the basin", dot: [1120, 450], elbow: [1500, 220], text: [1515, 212], anchor: "start", uses: ["Separates clumps after a visit so one completed use becomes one event."] },
+      { id: "drive", name: "Sift motor", place: "Under the tray", dot: [1200, 690], elbow: [1500, 780], text: [1515, 772], anchor: "start", uses: ["Turns the gear that sifts the tray after the pet leaves."] },
+      { id: "weight", name: "Weight sensors", place: "Floor of the base", dot: [880, 800], elbow: [500, 880], text: [485, 872], anchor: "end", uses: ["Sense a pet standing in the box, which confirms the visit."] },
+      { id: "bin", name: "Waste drawer", place: "Right side", dot: [1450, 530], elbow: [1640, 460], text: [1625, 452], anchor: "end", uses: ["Collects what the tray sifts out."] }
     ]
   }
 ];
@@ -102,8 +102,9 @@ function calloutMarkup(mark, pressed) {
   `;
 }
 
-function overlay(marks, pressedId) {
-  return `<svg class="overlay" viewBox="0 0 1672 941">${marks.map((mark) => calloutMarkup(mark, Boolean(pressedId) && mark.id === pressedId)).join("")}</svg>`;
+function overlay(marks, pressedId, dense) {
+  const cls = dense ? "overlay dense" : "overlay";
+  return `<svg class="${cls}" viewBox="0 0 1672 941">${marks.map((mark) => calloutMarkup(mark, Boolean(pressedId) && mark.id === pressedId)).join("")}</svg>`;
 }
 
 function showDetail(item) {
@@ -151,7 +152,7 @@ function renderDevice(id, nextPart) {
   listTitle.textContent = "Parts";
   frame.innerHTML = `
     <img src="${device.image}" alt="${device.name} diagram" />
-    ${overlay(device.parts, part.id)}
+    ${overlay(device.parts, part.id, true)}
   `;
   list.innerHTML = device.parts.map((item) => `
     <button type="button" class="part" data-part="${item.id}" aria-pressed="${item.id === part.id}">
