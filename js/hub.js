@@ -86,12 +86,40 @@ const listTitle = document.getElementById("list-title");
 let current = null;
 let view = { level: 1 };
 
+const pets = [
+  { id: "a", name: "Pet A", note: "Orange cat" },
+  { id: "b", name: "Pet B", note: "Enrolled" },
+  { id: "c", name: "Pet C", note: "Enrolled" }
+];
+
+const appEvents = [
+  { id: "feed1", pet: "a", kind: "Feeding", time: "08:12", summary: "Bowl 120 g → 108 g", lines: ["Pet A is at the bowl, so this meal is recorded as feeding.", "The scale drops by 12 g during the visit.", "Stored as pet A / feeding / bowl delta −12 g."] },
+  { id: "feed2", pet: "a", kind: "Feeding", time: "09:40", summary: "Bowl −18 g", lines: ["A second meal for Pet A.", "The camera and the bowl scale agree on the same visit."] },
+  { id: "drink-a", pet: "a", kind: "Drinking", time: "10:22", summary: "Fountain −30 g", lines: ["The fountain’s weight change is stored as one drink.", "A missing weight would be marked incomplete, not as zero."] },
+  { id: "drink-b", pet: "b", kind: "Drinking", time: "11:05", summary: "Fountain −22 g", lines: ["Pet B is matched at the fountain.", "This is a visit record, not a health score."] },
+  { id: "litter1", pet: "a", kind: "Litter box", time: "07:50", summary: "Completed visit", lines: ["Pet A entered and left. Walking past does not count."] },
+  { id: "litter2", pet: "a", kind: "Litter box", time: "13:10", summary: "Completed visit", lines: ["A second completed visit for Pet A."] },
+  { id: "stop", pet: null, kind: "Alerts", time: "12:16", summary: "Hub stopped", lines: ["Something was in front of the hub, so the local controller stopped it.", "This does not need the network. Resume it from Patrol."] },
+  { id: "unknown", pet: null, kind: "Alerts", time: "12:40", summary: "Unidentified near the bowl", unidentified: true, lines: ["The camera was not confident enough to name a pet.", "Uncertain events stay Unidentified until you correct them."] }
+];
+
+const appState = {
+  screen: "today",
+  pet: "a",
+  eventId: "feed1",
+  corrected: false,
+  comfort: false,
+  resumed: false
+};
+
 function calloutMarkup(mark, pressed) {
   const [x, y] = mark.dot;
   const [x2, y2] = mark.elbow;
-  const attr = mark.device
-    ? `data-device="${mark.device}"`
-    : `data-part="${mark.id}"`;
+  const attr = mark.app
+    ? `data-app="${mark.app}"`
+    : mark.device
+      ? `data-device="${mark.device}"`
+      : `data-part="${mark.id}"`;
   return `
     <g class="callout" ${attr} role="button" tabindex="0" aria-label="${mark.label || mark.name}" ${pressed ? 'aria-pressed="true"' : ""}>
       <line class="grab" x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" />
@@ -122,22 +150,30 @@ function renderScene() {
   current = null;
   view = { level: 1 };
   title.textContent = "The room";
-  lede.textContent = "A dot, a line, and a label mark each device. Select one to open its diagram.";
+  lede.textContent = "A dot, a line, and a label mark each device. Select the phone to open the app.";
   back.hidden = true;
   listTitle.textContent = "Devices";
-  const marks = devices.map((device) => ({ ...device.scene, device: device.id, label: device.name }));
+  const marks = [
+    ...devices.map((device) => ({ ...device.scene, device: device.id, label: device.name })),
+    { dot: [1368, 676], elbow: [1080, 780], text: [1065, 772], anchor: "end", app: "phone", label: "Companion App" }
+  ];
   frame.innerHTML = `
-    <img src="${IMG.scene}" alt="Living room with the mobile hub, weighing feeder, water fountain, and litter box" />
+    <img src="${IMG.scene}" alt="Living room with the mobile hub, weighing feeder, water fountain, litter box, and phone" />
     ${overlay(marks)}
   `;
   list.innerHTML = devices.map((device) => `
     <button type="button" class="part" data-device="${device.id}">
       <strong>${device.name}</strong>
     </button>
-  `).join("");
+  `).join("") + `
+    <button type="button" class="part" data-app="phone">
+      <strong>Companion App</strong>
+      <em>On the table</em>
+    </button>
+  `;
   showDetail({
     name: "Choose a device",
-    blurb: "The hub is on the rug, the feeder is beside the cat, the fountain is by the cabinet, and the litter box is in the next room."
+    blurb: "The hub is on the rug, the feeder is beside the cat, the fountain is by the cabinet, and the litter box is in the next room. The phone on the table opens the companion app."
   });
 }
 
@@ -179,7 +215,230 @@ function renderDetail(id, partId) {
   showDetail(part);
 }
 
+function petById(id) {
+  return pets.find((pet) => pet.id === id);
+}
+
+function visibleEvents() {
+  return appEvents.filter((item) => {
+    if (item.unidentified && appState.corrected) return false;
+    if (item.pet === null) return true;
+    return item.pet === appState.pet;
+  });
+}
+
+function phoneChrome(body) {
+  const tabs = [
+    ["today", "Today"],
+    ["pets", "Pets"],
+    ["devices", "Devices"],
+    ["patrol", "Patrol"]
+  ];
+  const currentTab = appState.screen === "event" || appState.screen === "kind" ? "today" : appState.screen;
+  return `
+    <div class="app-demo">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="status-bar"><span>12:16</span><span>PetPulse</span></div>
+          <div class="phone-body">${body}</div>
+          <nav class="phone-nav" aria-label="App sections">
+            ${tabs.map(([id, label]) => `
+              <button type="button" data-nav="${id}" aria-pressed="${currentTab === id}">${label}</button>
+            `).join("")}
+          </nav>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function todayMarkup() {
+  const pet = petById(appState.pet);
+  const groups = ["Feeding", "Drinking", "Litter box", "Alerts"];
+  const rows = groups.map((kind) => {
+    const items = visibleEvents().filter((item) => item.kind === kind);
+    if (!items.length) return "";
+    const noun = kind === "Feeding" ? "meal" : kind === "Alerts" ? "alert" : "visit";
+    const count = `${items.length} ${noun}${items.length === 1 ? "" : "s"}`;
+    return `
+      <button type="button" class="app-row" data-kind="${kind}">
+        <strong>${kind}</strong>
+        <em>${count}</em>
+      </button>
+    `;
+  }).join("");
+  return `
+    <p class="app-brand">PetPulse OS</p>
+    <button type="button" class="pet-chip" data-nav="pets">
+      <span class="pet-face pet-${pet.id}" aria-hidden="true"></span>
+      <span><strong>${pet.name}</strong><em>${pet.note}</em></span>
+    </button>
+    <h3 class="app-h">Today</h3>
+    <div class="app-rows">${rows}</div>
+  `;
+}
+
+function kindMarkup() {
+  const items = visibleEvents().filter((item) => item.kind === appState.kind);
+  return `
+    <button type="button" class="app-back" data-nav="today">Today</button>
+    <h3 class="app-h">${appState.kind}</h3>
+    <div class="app-rows">
+      ${items.map((item) => `
+        <button type="button" class="app-row" data-event="${item.id}">
+          <strong>${item.time}</strong>
+          <em>${item.summary}</em>
+        </button>
+      `).join("")}
+    </div>
+  `;
+}
+
+function eventMarkup() {
+  const item = appEvents.find((entry) => entry.id === appState.eventId) || visibleEvents()[0];
+  const correctedNote = item.unidentified && appState.corrected
+    ? `<p class="app-note">Corrected to ${petById(appState.pet).name}.</p>`
+    : "";
+  const correct = item.unidentified && !appState.corrected
+    ? `<button type="button" class="app-action" data-correct="1">This was ${petById(appState.pet).name}</button>`
+    : "";
+  const resume = item.id === "stop" && !appState.resumed
+    ? `<button type="button" class="app-action" data-nav="patrol">Open patrol</button>`
+    : "";
+  return `
+    <button type="button" class="app-back" data-nav="kind">Back</button>
+    <p class="app-kicker">${item.time} · ${item.kind}</p>
+    <h3 class="app-h">${item.summary}</h3>
+    <ul class="app-lines">${item.lines.map((line) => `<li>${line}</li>`).join("")}</ul>
+    ${correctedNote}
+    ${correct}
+    ${resume}
+    <p class="app-note">These records are care events. They are not a diagnosis.</p>
+  `;
+}
+
+function petsMarkup() {
+  return `
+    <p class="app-brand">Pets</p>
+    <p class="app-note">Up to three enrolled profiles. The timeline follows the pet you select.</p>
+    <div class="app-rows">
+      ${pets.map((pet) => `
+        <button type="button" class="app-row" data-pet="${pet.id}" aria-pressed="${pet.id === appState.pet}">
+          <strong>${pet.name}</strong>
+          <em>${pet.note}${pet.id === appState.pet ? " · showing" : ""}</em>
+        </button>
+      `).join("")}
+    </div>
+  `;
+}
+
+function devicesMarkup() {
+  const nodes = [
+    ["Mobile Hub", appState.resumed ? "Patrol resumed" : "Stopped at 12:16"],
+    ["Weighing Feeder", "Connected · meals synced"],
+    ["Water Fountain", "Weight visits on"],
+    ["Litter Box", "Completed visits only"]
+  ];
+  return `
+    <p class="app-brand">Devices</p>
+    <p class="app-note">Rules on the hub keep running offline. This phone receives the queue when the link returns.</p>
+    <div class="app-rows">
+      ${nodes.map(([name, state]) => `
+        <div class="app-row static"><strong>${name}</strong><em>${state}</em></div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function patrolMarkup() {
+  return `
+    <p class="app-brand">Patrol</p>
+    <h3 class="app-h">${appState.resumed ? "Supervised patrol" : "Hub is stopped"}</h3>
+    <ul class="app-lines">
+      <li>The balcony is a no-go zone. Crossing it raises an alert.</li>
+      <li>Obstacle stop stays on the hub and does not wait for this phone.</li>
+      <li>Voice comfort is ${appState.comfort ? "on" : "off"}. It plays only a recording you approved.</li>
+    </ul>
+    <button type="button" class="app-action" data-resume="1">${appState.resumed ? "Pause patrol" : "Resume patrol"}</button>
+    <button type="button" class="app-action ghost" data-comfort="1">${appState.comfort ? "Turn voice comfort off" : "Turn voice comfort on"}</button>
+  `;
+}
+
+function renderApp(screen) {
+  if (screen) appState.screen = screen;
+  current = null;
+  view = { level: "app" };
+  const pet = petById(appState.pet);
+  const screens = {
+    today: todayMarkup,
+    kind: kindMarkup,
+    event: eventMarkup,
+    pets: petsMarkup,
+    devices: devicesMarkup,
+    patrol: patrolMarkup
+  };
+  const draw = screens[appState.screen] || todayMarkup;
+  title.textContent = "Companion App";
+  lede.textContent = "A phone demo for " + pet.name + ". Records can be corrected. They are not a diagnosis.";
+  back.hidden = false;
+  back.textContent = "Back to the room";
+  listTitle.textContent = "App";
+  frame.innerHTML = phoneChrome(draw());
+  const sections = [
+    ["today", "Today", "Meals, drinks, litter, alerts"],
+    ["pets", "Pets", "Three profiles"],
+    ["devices", "Devices", "Hub and nodes"],
+    ["patrol", "Patrol", "Stop, no-go, voice"]
+  ];
+  list.innerHTML = sections.map(([id, name, note]) => `
+    <button type="button" class="part" data-nav="${id}" aria-pressed="${appState.screen === id || (id === "today" && (appState.screen === "event" || appState.screen === "kind"))}">
+      <strong>${name}</strong>
+      <em>${note}</em>
+    </button>
+  `).join("");
+  const blurbs = {
+    today: "Today groups this pet’s feeder, fountain, and litter events, plus household alerts.",
+    kind: "Each row is one stored event. Open it for the weight change or the alert.",
+    event: "Open a row to see the stored event. An Unidentified row can be assigned to the pet on screen.",
+    pets: "Switch the profile. The timeline follows the pet you select.",
+    devices: "The hub keeps local rules. Queued events sync when the phone is connected again.",
+    patrol: "Resume or pause the supervised patrol, and opt in or out of voice comfort."
+  };
+  showDetail({ name: pet.name, blurb: blurbs[appState.screen] || blurbs.today });
+}
+
+function handleApp(node) {
+  if (node.dataset.event) {
+    appState.eventId = node.dataset.event;
+    appState.screen = "event";
+  } else if (node.dataset.kind) {
+    appState.kind = node.dataset.kind;
+    appState.screen = "kind";
+  } else if (node.dataset.pet) {
+    appState.pet = node.dataset.pet;
+    appState.screen = "today";
+  } else if (node.dataset.correct) {
+    appState.corrected = true;
+    const unknown = appEvents.find((item) => item.id === "unknown");
+    unknown.pet = appState.pet;
+    unknown.unidentified = false;
+    unknown.summary = "Corrected to " + petById(appState.pet).name;
+    unknown.lines = ["You assigned this visit to " + petById(appState.pet).name + ".", "The correction is stored with the original frame."];
+  } else if (node.dataset.comfort) {
+    appState.comfort = !appState.comfort;
+  } else if (node.dataset.resume) {
+    appState.resumed = !appState.resumed;
+  } else if (node.dataset.nav) {
+    appState.screen = node.dataset.nav;
+  }
+  renderApp();
+}
+
 function openFrom(node) {
+  if (node.dataset.app) {
+    renderApp("today");
+    return;
+  }
   if (node.dataset.device) {
     renderDevice(node.dataset.device);
     return;
@@ -192,20 +451,33 @@ function openFrom(node) {
 }
 
 frame.addEventListener("click", (event) => {
-  const node = event.target.closest("[data-device], [data-part]");
+  if (view.level === "app") {
+    const action = event.target.closest("[data-nav], [data-pet], [data-event], [data-kind], [data-comfort], [data-correct], [data-resume]");
+    if (action) {
+      handleApp(action);
+      return;
+    }
+  }
+  const node = event.target.closest("[data-device], [data-part], [data-app]");
   if (node) openFrom(node);
 });
 
 frame.addEventListener("keydown", (event) => {
   if (event.key !== "Enter" && event.key !== " ") return;
-  const node = event.target.closest("[data-device], [data-part]");
+  const node = event.target.closest("[data-device], [data-part], [data-app], [data-nav], [data-pet], [data-event], [data-kind], [data-comfort], [data-correct], [data-resume]");
   if (!node) return;
   event.preventDefault();
-  openFrom(node);
+  if (node.dataset.app || node.dataset.device || node.dataset.part) openFrom(node);
+  else handleApp(node);
 });
 
 list.addEventListener("click", (event) => {
-  const node = event.target.closest("[data-device], [data-part]");
+  const nav = event.target.closest("[data-nav]");
+  if (nav && view.level === "app") {
+    handleApp(nav);
+    return;
+  }
+  const node = event.target.closest("[data-device], [data-part], [data-app]");
   if (node) openFrom(node);
 });
 

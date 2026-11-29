@@ -284,6 +284,184 @@ h1 {
   cursor: pointer;
 }
 
+.app-demo {
+  min-height: 720px;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+  background:
+    radial-gradient(420px 220px at 50% 0%, #fff 0%, transparent 70%),
+    #efe8dc;
+}
+
+.phone {
+  width: min(340px, 100%);
+  height: 680px;
+  background: #1c1915;
+  border-radius: 40px;
+  padding: 12px;
+  box-shadow: 0 24px 50px rgba(60, 42, 20, 0.2);
+}
+
+.phone-screen {
+  height: 100%;
+  background: #f7f3ec;
+  border-radius: 30px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.status-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 18px 0;
+  font-size: 12px;
+  font-weight: 620;
+}
+
+.phone-body {
+  flex: 1;
+  overflow: auto;
+  padding: 8px 16px 16px;
+}
+
+.phone-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 8px;
+  border-top: 1px solid var(--line);
+  background: #fffdf8;
+}
+
+.phone-nav button,
+.app-row,
+.pet-chip,
+.app-back,
+.app-action {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.phone-nav button {
+  border: 0;
+  background: transparent;
+  border-radius: 12px;
+  padding: 8px 0;
+  font-size: 12px;
+  font-weight: 620;
+  color: var(--muted);
+}
+
+.phone-nav button[aria-pressed="true"] {
+  background: #f3efe6;
+  color: var(--ink);
+}
+
+.app-brand {
+  font-size: 13px;
+  font-weight: 620;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sense);
+}
+
+.pet-chip {
+  width: 100%;
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-align: left;
+  border: 0;
+  background: #fffdf8;
+  border-radius: 16px;
+  padding: 10px;
+}
+
+.pet-chip strong, .app-row strong { display: block; font-weight: 620; }
+.pet-chip em, .app-row em { display: block; color: var(--muted); font-style: normal; font-size: 12px; margin-top: 2px; }
+
+.pet-face {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex: none;
+  background: #e7a15a;
+}
+
+.pet-face.pet-b { background: #8aa0b4; }
+.pet-face.pet-c { background: #c4b49a; }
+
+.app-h {
+  font-family: Fraunces, "Songti SC", serif;
+  font-size: 28px;
+  font-weight: 520;
+  margin-top: 16px;
+}
+
+.app-rows { display: grid; gap: 8px; margin-top: 12px; }
+
+.app-row {
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: #fffdf8;
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+
+.app-row[aria-pressed="true"] { outline: 2px solid #1c1915; }
+
+.app-kicker {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 620;
+}
+
+.app-lines {
+  margin: 12px 0 0;
+  padding-left: 1.1em;
+  display: grid;
+  gap: 8px;
+  line-height: 1.45;
+}
+
+.app-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.app-back {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-weight: 620;
+  color: var(--sense);
+}
+
+.app-action {
+  width: 100%;
+  margin-top: 14px;
+  border: 0;
+  background: var(--ink);
+  color: #fffdf8;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 620;
+}
+
+.app-action.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
 @media (max-width: 860px) {
   .top, .layout { padding-left: 16px; padding-right: 16px; }
   .top { padding-top: 16px; flex-direction: column; align-items: flex-start; }
