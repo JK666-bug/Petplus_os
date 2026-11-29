@@ -1,0 +1,291 @@
+:root {
+  --bg: #f3efe6;
+  --ink: #1c1915;
+  --muted: #6d6458;
+  --line: #e2d8c8;
+  --card: #fffdf8;
+  --sense: #1f6b4a;
+  --shadow: 0 18px 40px rgba(60, 42, 20, 0.08);
+  font-family: Outfit, "PingFang SC", "Noto Sans SC", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 420px at 10% -10%, #fff 0%, transparent 55%),
+    var(--bg);
+}
+
+button, h1, h2, h3, p { margin: 0; }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-end;
+  padding: 28px 32px 8px;
+}
+
+.eyebrow {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--sense);
+  font-weight: 620;
+}
+
+h1 {
+  font-family: Fraunces, "Songti SC", serif;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 520;
+  letter-spacing: -0.03em;
+  margin-top: 4px;
+}
+
+.lede {
+  margin-top: 8px;
+  max-width: 40rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.back {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 999px;
+  padding: 10px 16px;
+  font: 620 14px Outfit, "PingFang SC", sans-serif;
+  cursor: pointer;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.7fr);
+  gap: 20px;
+  padding: 18px 32px 28px;
+}
+
+.stage, .rail {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+}
+
+.stage { padding: 12px; }
+
+.frame {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #efe8dc;
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.callout { cursor: pointer; pointer-events: auto; }
+
+.callout .grab {
+  stroke: transparent;
+  stroke-width: 28;
+  vector-effect: non-scaling-stroke;
+  fill: none;
+}
+
+.callout line {
+  stroke: #111;
+  stroke-width: 2.25;
+  vector-effect: non-scaling-stroke;
+  fill: none;
+}
+
+.callout circle { fill: #111; }
+
+.callout text {
+  font-family: Outfit, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  font-size: 34px;
+  fill: #111;
+  stroke: rgba(243, 239, 230, 0.92);
+  stroke-width: 8px;
+  paint-order: stroke fill;
+}
+
+.callout:hover text,
+.callout:focus text { fill: #1f6b4a; }
+
+.hit {
+  position: absolute;
+  border: 2px solid rgba(28, 25, 21, 0.35);
+  border-radius: 14px;
+  background: rgba(255, 253, 248, 0.04);
+  cursor: pointer;
+  padding: 0;
+}
+
+.hit:hover, .hit[aria-pressed="true"] {
+  border-color: #1c1915;
+  background: rgba(255, 253, 248, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 253, 248, 0.7);
+}
+
+.hit span {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.94);
+  padding: 2px 6px;
+  font: 620 11px Outfit, "PingFang SC", sans-serif;
+  color: var(--ink);
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.hit:hover span,
+.hit[aria-pressed="true"] span,
+.hit.labeled span { opacity: 1; }
+
+.note-card {
+  min-height: 280px;
+  display: grid;
+  place-items: end start;
+  background: #efe8dc center / cover no-repeat;
+  padding: 20px;
+}
+
+.note-card p {
+  max-width: 28rem;
+  background: rgba(255, 253, 248, 0.92);
+  border-radius: 14px;
+  padding: 12px 14px;
+  line-height: 1.5;
+}
+
+.rail { padding: 16px 14px 14px; }
+
+.rail h2 {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 8px 10px;
+}
+
+.part-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 280px;
+  overflow: auto;
+}
+
+.part {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  border-radius: 14px;
+  padding: 10px;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.part:hover, .part[aria-pressed="true"] { background: #f6f1e8; }
+.part strong { display: block; font-weight: 620; font-size: 15px; }
+.part em { display: block; color: var(--muted); font-style: normal; font-size: 12px; margin-top: 2px; }
+
+.detail {
+  margin: 0 4px 12px;
+  padding: 4px 8px 12px;
+  min-height: 140px;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail h3 {
+  font-family: Fraunces, "Songti SC", serif;
+  font-size: 26px;
+  font-weight: 520;
+}
+
+.detail-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.badge {
+  font-size: 12px;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: #f3efe6;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.en-name, .en { color: var(--muted); }
+.en { display: block; font-size: 13px; margin-top: 2px; }
+.place { margin-top: 12px; font-size: 15px; line-height: 1.5; }
+.place b { font-weight: 620; }
+
+.uses {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: use;
+  display: grid;
+  gap: 8px;
+}
+
+.uses li {
+  position: relative;
+  padding-left: 1.6em;
+  line-height: 1.55;
+}
+
+.uses li::before {
+  content: counter(use);
+  counter-increment: use;
+  position: absolute;
+  left: 0;
+  color: var(--sense);
+  font-weight: 620;
+}
+
+.enter {
+  margin-top: 14px;
+  border: 0;
+  background: var(--ink);
+  color: #fffdf8;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: 620 14px Outfit, "PingFang SC", sans-serif;
+  cursor: pointer;
+}
+
+@media (max-width: 860px) {
+  .top, .layout { padding-left: 16px; padding-right: 16px; }
+  .top { padding-top: 16px; flex-direction: column; align-items: flex-start; }
+  .layout { grid-template-columns: 1fr; }
+  h1 { font-size: 32px; }
+  .part-list { max-height: none; }
+}
