@@ -436,7 +436,7 @@ function handleApp(node) {
 
 function openFrom(node) {
   if (node.dataset.app) {
-    renderApp("today");
+    window.location.assign("https://petpulse-care-demo.eagerislet2.chatgpt.site");
     return;
   }
   if (node.dataset.device) {
